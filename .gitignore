@@ -1,0 +1,90 @@
+# ---------------------------------------------------------------------------
+# Secrets and credentials — these are the lines that matter most.
+# AWS keys pushed to a repo are scanned and abused within minutes, and the
+# bill lands on whoever owns the account. Git remembers, so get this file in
+# before the first commit, not after.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+aws.json
+secrets.auto.tfvars
+*.auto.tfvars
+terraform.tfvars
+
+# ---------------------------------------------------------------------------
+# Terraform (Person 1)
+# State files hold resource attributes in plain text, passwords included.
+# ---------------------------------------------------------------------------
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ---------------------------------------------------------------------------
+# Python (Person 2)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+ENV/
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Experiment output (Person 3)
+# Keep the final numbers and graphs that go in the report; ignore raw run
+# logs, which get large and are regenerated every time you rerun.
+# ---------------------------------------------------------------------------
+metrics/*.jsonl
+runs/
+*.log
+!results/
+!results/**
+
+# ---------------------------------------------------------------------------
+# Databases and local data
+# ---------------------------------------------------------------------------
+*.db
+*.sqlite3
+pgdata/
+kafka-data/
+
+# ---------------------------------------------------------------------------
+# macOS, Windows, editors
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
