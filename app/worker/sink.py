@@ -1,7 +1,8 @@
-"""The seam between your worker and Person 3's storage.
+"""The boundary between the workers and the storage layer.
 
-Keep this interface stable and the two of you can build in parallel. Person 3
-replaces PostgresSink's internals; nothing in worker/main.py has to change.
+Keeping this interface fixed lets the worker and the database be built
+independently: only PostgresSink's internals change when the real store
+arrives, and nothing in worker/main.py moves.
 """
 
 from __future__ import annotations
@@ -15,35 +16,35 @@ from events.schema import TrafficEvent
 class Sink(Protocol):
     """The contract every sink implements.
 
-    A Protocol, not a base class: any object with these two methods satisfies
-    it, so PostgresSink does not have to inherit from anything. Type checkers
-    verify the shape; at runtime nothing is enforced.
+    A Protocol rather than a base class: any object with these two methods
+    satisfies it, so an implementation need not inherit from anything. Type
+    checkers verify the shape; nothing is enforced at runtime.
     """
 
     def write(self, event: TrafficEvent) -> bool:
         """Persist one event.
 
-        Returns True if the event was newly written, False if it was already
-        there (a duplicate). That boolean is the duplicate count for the
-        failure-recovery experiment, so do not swallow it.
+        Returns True when the event was newly written and False when it was
+        already stored. That boolean is the duplicate count for the failure
+        experiment, so an implementation must not always return True.
         """
         ...
 
     def close(self) -> None:
-        """Release whatever the sink holds open. Must tolerate being called
-        twice -- main.py calls it from a finally block."""
+        """Release anything held open. Must tolerate being called twice."""
         ...
 
 
 class InMemorySink:
-    """Stand-in so you can build and test before RDS exists.
+    """Stand-in that lets the worker run before a database exists.
 
-    Deduplicates on event_id, exactly as the real table should.
+    Deduplicates on event_id exactly as the real table should.
 
-    Caveat for long runs: _seen grows forever, roughly 100 bytes per event, so
-    a run of several million events will eat noticeable memory. Fine for the
-    experiments as scoped; if a run needs to be longer than that, switch to
-    PostgresSink or cap the set.
+    Two limits worth knowing. The set of seen ids grows without bound, so a
+    run of several million events consumes noticeable memory. And because
+    each worker holds its own instance, no worker can see what another has
+    written — duplicates after a crash only become measurable once a shared
+    store is in place.
     """
 
     def __init__(self) -> None:
@@ -57,9 +58,8 @@ class InMemorySink:
 
     def write(self, event: TrafficEvent) -> bool:
         with self._lock:
-            # Check-and-insert must be one atomic step. Two threads testing
-            # membership before either inserts would both see "new" and both
-            # count a write.
+            # Check and insert must be one atomic step: two threads testing
+            # membership before either inserts would both count a write.
             if event.event_id in self._seen:
                 self.duplicates += 1
                 return False
@@ -68,31 +68,31 @@ class InMemorySink:
             return True
 
     def close(self) -> None:
-        # Nothing to release -- defined so this class satisfies the Sink
-        # protocol and can be swapped for PostgresSink without changes.
+        # Nothing to release. Defined so this class satisfies Sink and can be
+        # swapped for PostgresSink without any other change.
         pass
 
 
 class PostgresSink:
-    """Person 3 fills this in.
+    """The real store. Not yet implemented.
 
-    The table should carry a UNIQUE constraint on event_id and the write should
-    be an INSERT ... ON CONFLICT (event_id) DO NOTHING. That single constraint
-    is what turns at-least-once delivery into an exactly-once *effect*: a
-    reprocessed event after a crash is written once, not twice.
+    The events table needs a UNIQUE constraint on event_id, and the write
+    should be an INSERT ... ON CONFLICT (event_id) DO NOTHING. That single
+    constraint is what turns at-least-once delivery into an exactly-once
+    effect: an event reprocessed after a crash is stored once, not twice.
 
-    Return True when a row was inserted and False when the conflict clause
-    swallowed it -- in psycopg that is `cursor.rowcount == 1`. Returning True
-    unconditionally would zero out the duplicate measurement.
+    write must return whether a row was actually inserted — in psycopg,
+    cursor.rowcount == 1. Returning True unconditionally would zero out the
+    duplicate measurement.
     """
 
     def __init__(self, dsn: str) -> None:
         self.dsn = dsn
-        # Fail at construction rather than on the first event: a worker that
-        # starts, consumes for a minute and then dies is harder to diagnose
-        # than one that refuses to start.
+        # Fails at construction rather than on the first event: a worker that
+        # runs for a minute and then dies is harder to diagnose than one that
+        # refuses to start.
         raise NotImplementedError(
-            "PostgresSink is Person 3's component -- use InMemorySink until it lands"
+            "PostgresSink is not implemented yet — use InMemorySink"
         )
 
     def write(self, event: TrafficEvent) -> bool:  # pragma: no cover

@@ -1,6 +1,10 @@
 """Publishes synthetic traffic events to Kafka, keyed by camera_id.
 
 Run:  python -m producer.main
+
+Emits its own rate alongside the configured target. When the rate falls short
+of the target this process is the bottleneck, and any experiment running at
+the same time measured the generator rather than the system.
 """
 
 from __future__ import annotations
@@ -14,6 +18,8 @@ import config
 from events.generator import EventGenerator
 from metrics.emit import MetricsEmitter
 
+# Cleared by a signal so the loop can finish its current event and flush
+# buffered messages through the finally block.
 _running = True
 
 
@@ -27,11 +33,14 @@ def build_producer() -> Producer:
         {
             "bootstrap.servers": config.BOOTSTRAP_SERVERS,
             "client.id": "traffic-generator",
-            # acks=all: the broker confirms the write before we call it sent.
-            # With a single broker this costs little; it matters once Person 1
-            # runs a replicated cluster.
+            # The broker confirms a write before it counts as delivered.
+            # Costs little against a single broker; matters once the cluster
+            # is replicated.
             "acks": "all",
+            # Retries cannot produce duplicate records on the broker side.
             "enable.idempotence": True,
+            # Batch window. Trades a few milliseconds of latency for fewer,
+            # larger requests.
             "linger.ms": 5,
         }
     )
@@ -52,6 +61,8 @@ def main() -> int:
         events_per_second=config.EVENTS_PER_SECOND,
     )
 
+    # Recorded at startup so a metrics file can be read back without having to
+    # remember which settings produced it.
     metrics.event(
         "producer_started",
         topic=config.TOPIC,
@@ -60,6 +71,11 @@ def main() -> int:
     )
 
     def on_delivery(err, msg):
+        """Called once the broker acknowledges a message, or fails to.
+
+        Delivery is asynchronous, so a gap between produced and delivered
+        means messages are still in flight or being retried.
+        """
         if err is not None:
             metrics.count("delivery_failed")
         else:
@@ -78,13 +94,12 @@ def main() -> int:
             )
             metrics.count("produced")
 
-            # Serve delivery callbacks without blocking.
+            # Serves pending delivery callbacks without blocking.
             producer.poll(0)
-            # Compare produced_per_second against EVENTS_PER_SECOND: if it is
-            # lower, the generator is the bottleneck and the scaling
-            # experiment is measuring this process, not the workers.
+
             metrics.maybe_flush(target_events_per_second=config.EVENTS_PER_SECOND)
     finally:
+        # Waits for in-flight messages so the delivered count is final.
         producer.flush(10)
         metrics.event("producer_stopped")
         metrics.close()

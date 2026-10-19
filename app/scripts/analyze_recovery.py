@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
 """Break a partition takeover into detection, catch-up and total outage.
 
-A surviving worker cannot see when another worker died, so no single metrics
-file holds the answer. This merges them and, for every partition that changed
-hands, reports three numbers:
+No single metrics file holds the answer, because a surviving worker cannot
+observe when another worker died. Merging the files does. For every partition
+that changed hands this reports:
 
-    detection   last processed event by the old owner -> the new owner's
+    detection   from the old owner's last processed event to the new owner's
                 assignment. This is Kafka noticing the worker is gone, and it
-                is bounded by session.timeout.ms. It is the number that
+                is bounded by session.timeout.ms. It is the figure that
                 belongs in the report.
-    catch-up    assignment -> the new owner's first processed event on that
-                partition. Depends on how backlogged the new owner already
-                was; it is load, not failure handling.
+    catch-up    from that assignment to the new owner's first processed event
+                on the partition. Depends on how backlogged the new owner
+                already was, so it describes load rather than failure
+                handling.
     outage      the two together: how long nothing was processed there.
 
 Transitions are labelled by cause. A worker that logged worker_stopped shut
-down cleanly, so partitions moving away from it are an ordinary rebalance
-(a join or a Ctrl-C), not a crash. Only CRASH rows measure failure recovery.
+down cleanly, so partitions leaving it are an ordinary rebalance — a join or
+a Ctrl-C — rather than a crash. Only rows marked CRASH measure recovery.
 
 Usage:
     python scripts/analyze_recovery.py runs/worker-1.jsonl runs/worker-2.jsonl
 
-Resolution is METRICS_INTERVAL_SECONDS, because progress is only written out
-on each flush. 0.5 is a good setting for this experiment.
+Resolution is METRICS_INTERVAL_SECONDS, since progress is only written on each
+flush. 0.5 is a reasonable setting for this experiment.
 """
 
 from __future__ import annotations
@@ -34,16 +35,16 @@ from datetime import datetime
 
 
 def to_epoch(iso_ts: str) -> float:
-    """ISO timestamp from the metrics file -> epoch seconds.
+    """Convert a record's ISO timestamp to epoch seconds.
 
-    Needed because assignment events carry only the ISO 'ts', while progress
-    entries carry epoch seconds. The two have to be compared.
+    Assignment records carry only the ISO timestamp while progress entries
+    carry epoch seconds, and the two have to be compared.
     """
     return datetime.fromisoformat(iso_ts).timestamp()
 
 
 def load(paths: list[str]) -> list[dict]:
-    """Read every JSONL file into one list, skipping unparseable lines.
+    """Read every file into one list, skipping lines that will not parse.
 
     A worker killed with -9 can leave a half-written final line, so a bad line
     is expected rather than exceptional.
@@ -70,8 +71,8 @@ def main(paths: list[str]) -> int:
 
     # partition -> [(epoch, worker)], one entry per reported progress value.
     timeline: dict[int, list[tuple[float, str]]] = defaultdict(list)
-    # (partition, worker) -> [(epoch, rebalance_execution_seconds)] for every
-    # assignment where that worker GAINED the partition.
+    # (partition, worker) -> [(epoch, rebalance_execution_seconds)] for each
+    # assignment in which that worker gained the partition.
     gains: dict[tuple[int, str], list[tuple[float, float | None]]] = defaultdict(list)
     # Workers that logged a clean shutdown. Anything else was killed.
     stopped_cleanly: set[str] = set()
@@ -89,8 +90,8 @@ def main(paths: list[str]) -> int:
                 if ts is not None:
                     timeline[int(part)].append((ts, worker))
         elif kind == "partitions_assigned":
-            # 'ts' is always present in real metrics files; guard anyway so a
-            # truncated or hand-edited line cannot abort the whole analysis.
+            # Always present in a real metrics file; guarded so a truncated
+            # line cannot abort the whole analysis.
             if "ts" not in rec:
                 continue
             at = to_epoch(rec["ts"])
@@ -103,17 +104,17 @@ def main(paths: list[str]) -> int:
 
     crashed = workers - stopped_cleanly
 
-    # When each worker was last seen processing ANYTHING. A worker that
-    # crashed had partitions taken from it at the join too, long before it
-    # died -- those are ordinary rebalances. Only a handover at the very end
-    # of a worker's life is a crash takeover.
+    # When each worker was last seen processing anything. A worker that later
+    # crashed also lost partitions at the start, when the other worker joined,
+    # and those are ordinary rebalances. Only a handover at the very end of a
+    # worker's life is a crash takeover.
     last_seen: dict[str, float] = {}
     for part_entries in timeline.values():
         for ts, worker in part_entries:
             last_seen[worker] = max(last_seen.get(worker, 0.0), ts)
 
-    # Tolerance: the final flush writes slightly different timestamps per
-    # partition, so "the end of its life" is a window, not an instant.
+    # The final flush writes slightly different timestamps per partition, so
+    # the end of a worker's life is a window rather than an instant.
     DEATH_WINDOW = 2.0
 
     rows = []
@@ -158,6 +159,7 @@ def main(paths: list[str]) -> int:
           f"{'detect':>8} {'catchup':>8} {'outage':>8}")
     print("-" * 68)
 
+    # Crashes first: they are the rows the experiment is about.
     for row in sorted(rows, key=lambda r: (not r["crash"], r["partition"])):
         total = row["first_new"] - row["last_old"]
         if row["assigned_at"] is not None:
@@ -165,8 +167,8 @@ def main(paths: list[str]) -> int:
             catchup = row["first_new"] - row["assigned_at"]
             detect_s, catchup_s = f"{detect:7.2f}s", f"{catchup:7.2f}s"
         else:
-            # No gain event matched -- the partition moved during a rebalance
-            # this worker did not report as a gain (it already held it).
+            # No matching gain record, which means the partition moved during
+            # a rebalance this worker did not report as a gain.
             detect_s, catchup_s = "      -", "      -"
         print(
             f"{row['partition']:>4}  {row['from'] + ' -> ' + row['to']:<22} "
@@ -183,8 +185,8 @@ def main(paths: list[str]) -> int:
             f"min {min(detections):.2f}s  max {max(detections):.2f}s  "
             f"mean {sum(detections) / len(detections):.2f}s"
         )
-        print("This is what session.timeout.ms buys you. Catch-up is load, not")
-        print("failure handling -- report the two separately.")
+        print("Detection is what session.timeout.ms buys. Catch-up reflects load")
+        print("rather than failure handling, so report the two separately.")
 
     return 0
 

@@ -1,18 +1,18 @@
-"""The event contract between the generator, the workers and storage.
+"""The event contract shared by the generator, the workers and storage.
 
-Agree this with Person 3 before anyone writes code against it. Changing it
-later means changing the producer, the worker and the database schema at once.
+Changing this module means changing the producer, the worker and the database
+schema together, so it is settled before anything is written against it.
 
-Field requirements for the storage layer:
-    Always present (NOT NULL):  event_id, camera_id, sequence, event_type,
-                                severity, detected_at, confidence
-    May be empty:               location (an empty dict if the camera has no
-                                fixed coordinates)
-    NULL until a worker handles the event:
-                                processed_at, processed_by
+Storage requirements:
 
-    event_id carries the UNIQUE constraint. (camera_id, sequence) is unique too
-    and is what gap detection checks, but only event_id is used for dedup.
+    Always present      event_id, camera_id, sequence, event_type, severity,
+                        detected_at, confidence
+    May be empty        location — an empty dict when the camera has no
+                        fixed coordinates
+    Null until handled  processed_at, processed_by
+
+event_id carries the UNIQUE constraint and is what deduplication uses.
+(camera_id, sequence) is also unique and is what gap detection checks.
 """
 
 from __future__ import annotations
@@ -30,20 +30,20 @@ EVENT_TYPES = (
     "illegal_stop",
 )
 
-# Ordered from least to most serious -- processing.py relies on this order
-# to decide which events are critical.
+# Ordered least to most serious. processing.py compares positions in this
+# tuple to decide which events are critical, so the order is load-bearing.
 SEVERITIES = ("low", "medium", "high", "critical")
 
 
 @dataclass
 class TrafficEvent:
-    """One synthetic detection from the (black-box) AI on one camera.
+    """One synthetic detection from the black-box AI on one camera.
 
-    event_id and sequence are assigned at generation time, NOT derived from a
-    timestamp. Wall clocks across nodes are unreliable, so a timestamp-derived
-    id would not match on a reprocessed event -- which is exactly when you need
-    it to. With these two fields, deduplication at the sink is a unique
-    constraint on event_id, and gap detection is a check on sequence.
+    event_id and sequence are assigned at generation time rather than derived
+    from a timestamp. Clocks across nodes disagree, so a timestamp-derived id
+    would differ when an event is reprocessed — precisely when it has to
+    match. These two fields make deduplication a unique constraint on
+    event_id, and gap detection a check for a missing sequence number.
     """
 
     event_id: str
@@ -55,7 +55,7 @@ class TrafficEvent:
     confidence: float
     location: dict = field(default_factory=dict)
 
-    # --- added by the worker, not the generator ---
+    # Filled in by the worker, not the generator.
     processed_at: str | None = None
     processed_by: str | None = None
 
@@ -89,8 +89,8 @@ class TrafficEvent:
     def key(self) -> bytes:
         """Partition key.
 
-        Keying on camera_id puts every event from one camera on one partition,
-        which is what gives you per-camera ordering. Without a key Kafka spreads
-        messages round-robin and there is no ordering guarantee left to show.
+        Keying on camera_id places every event from one camera on the same
+        partition, which is what preserves per-camera ordering. Unkeyed
+        messages are spread round-robin and no ordering guarantee survives.
         """
         return self.camera_id.encode("utf-8")
