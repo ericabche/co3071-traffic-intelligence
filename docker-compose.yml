@@ -1,4 +1,22 @@
 services:
+  postgres:
+    # Pinned to the PostgreSQL 16.13 release used for the storage tests.
+    image: postgres:16.13-alpine
+    container_name: traffic-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: traffic
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: traffic
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d traffic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   kafka:
     # Official Apache image: has arm64 builds, so it runs natively on Apple Silicon.
     # KRaft mode -- no Zookeeper container needed.
@@ -26,3 +44,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+
+volumes:
+  postgres_data:

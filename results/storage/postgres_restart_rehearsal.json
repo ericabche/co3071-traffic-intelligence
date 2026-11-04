@@ -1,0 +1,177 @@
+{
+  "note": "Local Compose PostgreSQL restart rehearsal. This is not a replicated RDS failover and does not prove sustained worker recovery; G3 remains the gate for that claim.",
+  "trials": [
+    {
+      "run_id": "p3-restart-external-1793747792",
+      "strategy": "effectively_once",
+      "status": "completed_after_external_restart",
+      "action": {
+        "type": "postgres_restart",
+        "at": "2026-11-03T23:17:00.454669+00:00",
+        "before": {
+          "database_counts": {
+            "rows": 475,
+            "distinct_event_ids": 475
+          },
+          "worker_exit_codes": [
+            null,
+            null
+          ]
+        },
+        "restart": {
+          "command": "docker compose restart postgres",
+          "exit_code": 0,
+          "stdout_tail": "",
+          "stderr_tail": " Container traffic-postgres Restarting \n Container traffic-postgres Started \n",
+          "requested_at": "2026-11-03T23:17:00.463222+00:00",
+          "completed_at": "2026-11-03T23:17:01.209631+00:00",
+          "elapsed_seconds": 0.746,
+          "database_healthy": true,
+          "health_wait_seconds": 0.089
+        },
+        "worker_exit_codes_after_restart": [
+          1,
+          1
+        ],
+        "external_worker_restart": {
+          "at": "2026-11-03T23:17:01.210558+00:00",
+          "original_workers_stopped_before_replacement": true,
+          "pids": [
+            {
+              "worker_id": "worker-1",
+              "pid": 368829
+            },
+            {
+              "worker_id": "worker-2",
+              "pid": 368830
+            }
+          ]
+        }
+      },
+      "original_worker_exit_codes_at_end": [
+        1,
+        1
+      ],
+      "drain": {
+        "complete": true,
+        "reason": "committed_offsets_reached_end",
+        "waited_seconds": 0.003,
+        "end_offsets": {
+          "0": 268,
+          "1": 265,
+          "2": 264,
+          "3": 281
+        },
+        "last_lag": {
+          "complete": true,
+          "per_partition": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          }
+        },
+        "worker_exit_codes": [
+          1,
+          1,
+          null,
+          null
+        ]
+      },
+      "analysis_counts": {
+        "expected_records": 1078,
+        "expected_unique_event_ids": 1078,
+        "stored_expected_event_ids": 1078,
+        "missing_expected_event_ids": 0,
+        "input_conflict_missing_event_ids": 0,
+        "unexpected_stored_rows": 0,
+        "excluded_probe_rows": 0,
+        "critical_expected": 216,
+        "critical_missing": 0,
+        "critical_input_conflict_missing": 0,
+        "malformed_kafka_records": 0,
+        "duplicate_event_id_records": 0,
+        "input_collisions": 0
+      },
+      "verdict": "complete"
+    },
+    {
+      "run_id": "p3-restart-noext-1793747792",
+      "strategy": "effectively_once",
+      "status": "incomplete_drain",
+      "action": {
+        "type": "postgres_restart",
+        "at": "2026-11-03T23:16:41.571788+00:00",
+        "before": {
+          "database_counts": {
+            "rows": 476,
+            "distinct_event_ids": 476
+          },
+          "worker_exit_codes": [
+            null,
+            null
+          ]
+        },
+        "restart": {
+          "command": "docker compose restart postgres",
+          "exit_code": 0,
+          "stdout_tail": "",
+          "stderr_tail": " Container traffic-postgres Restarting \n Container traffic-postgres Started \n",
+          "requested_at": "2026-11-03T23:16:41.580122+00:00",
+          "completed_at": "2026-11-03T23:16:45.096471+00:00",
+          "elapsed_seconds": 3.516,
+          "database_healthy": true,
+          "health_wait_seconds": 0.151
+        },
+        "worker_exit_codes_after_restart": [
+          1,
+          1
+        ]
+      },
+      "original_worker_exit_codes_at_end": [
+        1,
+        1
+      ],
+      "drain": {
+        "complete": false,
+        "reason": "no_worker_alive",
+        "waited_seconds": 0.005,
+        "end_offsets": {
+          "0": 276,
+          "1": 270,
+          "2": 250,
+          "3": 281
+        },
+        "last_lag": {
+          "complete": false,
+          "per_partition": {
+            "0": 150,
+            "1": 158,
+            "2": 137,
+            "3": 153
+          }
+        },
+        "worker_exit_codes": [
+          1,
+          1
+        ]
+      },
+      "analysis_counts": {
+        "expected_records": 1077,
+        "expected_unique_event_ids": 1077,
+        "stored_expected_event_ids": 479,
+        "missing_expected_event_ids": 598,
+        "input_conflict_missing_event_ids": 0,
+        "unexpected_stored_rows": 0,
+        "excluded_probe_rows": 0,
+        "critical_expected": 257,
+        "critical_missing": 144,
+        "critical_input_conflict_missing": 0,
+        "malformed_kafka_records": 0,
+        "duplicate_event_id_records": 0,
+        "input_collisions": 0
+      },
+      "verdict": "missing_expected_ids"
+    }
+  ]
+}

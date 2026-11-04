@@ -1,0 +1,1691 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-03T23:24:28.117981+00:00",
+    "database_endpoint": "localhost:5432/traffic_perf_p3_prompt4 as postgres",
+    "database": "traffic_perf_p3_prompt4",
+    "postgres_server_version": "16.13",
+    "postgres_version": "PostgreSQL 16.13 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "in_recovery": false,
+    "table_total_size": "95 MB",
+    "table_size": "54 MB",
+    "indexes": [
+      "events_camera_id_sequence_key",
+      "events_detected_at_idx",
+      "events_event_type_severity_idx",
+      "events_pkey",
+      "events_processed_by_idx"
+    ],
+    "rows": 300000,
+    "database_topology": "local single primary (pg_is_in_recovery=false)",
+    "git_commit": "da6bc0339611eeb6b4fde7cf1d68f3d19b89bb07",
+    "git_dirty": true,
+    "host": {
+      "platform": "Linux-6.19.14-108.fc42.x86_64-x86_64-with-glibc2.41",
+      "machine": "x86_64",
+      "processor": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+      "cpu_count": 16,
+      "python": "3.13.13"
+    },
+    "cache_ttl_seconds": 2.0,
+    "repetitions": 20,
+    "threshold_seconds": 1.0,
+    "load": {
+      "rows_requested": 300000,
+      "rows_stored": 300000,
+      "load_seconds": 3.837,
+      "analyze_seconds": 0.195,
+      "seed": 3071,
+      "anchor": "2026-11-03T23:24:28.078716+00:00"
+    },
+    "fixture_anchor": "2026-11-03T23:24:28.106540+00:00"
+  },
+  "scenarios": [
+    {
+      "name": "all_time",
+      "filters": {
+        "since": null,
+        "until": null,
+        "event_types": [],
+        "severities": [],
+        "camera_id": null,
+        "processed_by": null
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 11.068,
+          "p50_ms": 13.615,
+          "p95_ms": 17.385,
+          "max_ms": 18.234,
+          "mean_ms": 13.871
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 19.788,
+          "p50_ms": 24.688,
+          "p95_ms": 26.539,
+          "max_ms": 26.671,
+          "mean_ms": 24.202
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 19.477,
+          "p50_ms": 24.849,
+          "p95_ms": 27.126,
+          "max_ms": 27.602,
+          "mean_ms": 23.734
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 21.766,
+          "p50_ms": 25.182,
+          "p95_ms": 28.271,
+          "max_ms": 28.952,
+          "mean_ms": 25.189
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 23.144,
+          "p50_ms": 25.109,
+          "p95_ms": 29.279,
+          "max_ms": 30.688,
+          "mean_ms": 25.652
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 1.107,
+          "p50_ms": 1.525,
+          "p95_ms": 1.997,
+          "max_ms": 2.108,
+          "mean_ms": 1.545
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 123.47,
+        "p50_ms": 130.082,
+        "p95_ms": 134.538,
+        "max_ms": 134.967,
+        "mean_ms": 129.93
+      },
+      "cached_bundle": {
+        "cold_ms": 128.302,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.001,
+        "p50_ms": 0.001,
+        "p95_ms": 0.003,
+        "max_ms": 0.006,
+        "mean_ms": 0.001
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 17.479,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.002,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "by_type": {
+          "cold_ms": 27.305,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "by_severity": {
+          "cold_ms": 20.757,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "worker_contribution": {
+          "cold_ms": 25.734,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "buckets": {
+          "cold_ms": 28.054,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "recent": {
+          "cold_ms": 1.943,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        }
+      },
+      "slow_query_plans": {}
+    },
+    {
+      "name": "last_24h",
+      "filters": {
+        "since": "2026-11-02T23:24:28.106540+00:00",
+        "until": null,
+        "event_types": [],
+        "severities": [],
+        "camera_id": null,
+        "processed_by": null
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 8.91,
+          "p50_ms": 10.628,
+          "p95_ms": 14.97,
+          "max_ms": 15.518,
+          "mean_ms": 11.307
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 12.185,
+          "p50_ms": 14.539,
+          "p95_ms": 17.965,
+          "max_ms": 21.107,
+          "mean_ms": 15.412
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 12.161,
+          "p50_ms": 15.364,
+          "p95_ms": 19.717,
+          "max_ms": 23.977,
+          "mean_ms": 16.195
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 13.767,
+          "p50_ms": 15.966,
+          "p95_ms": 21.068,
+          "max_ms": 21.271,
+          "mean_ms": 16.414
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 12.711,
+          "p50_ms": 16.106,
+          "p95_ms": 20.318,
+          "max_ms": 21.425,
+          "mean_ms": 16.694
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 1.029,
+          "p50_ms": 1.382,
+          "p95_ms": 1.714,
+          "max_ms": 2.222,
+          "mean_ms": 1.427
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 86.392,
+        "p50_ms": 90.744,
+        "p95_ms": 94.857,
+        "max_ms": 97.24,
+        "mean_ms": 91.348
+      },
+      "cached_bundle": {
+        "cold_ms": 94.036,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.003,
+        "mean_ms": 0.0
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 16.059,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.0
+        },
+        "by_type": {
+          "cold_ms": 19.789,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "by_severity": {
+          "cold_ms": 15.02,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "worker_contribution": {
+          "cold_ms": 16.008,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "buckets": {
+          "cold_ms": 19.084,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.005,
+          "mean_ms": 0.001
+        },
+        "recent": {
+          "cold_ms": 1.225,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 0.001,
+          "mean_ms": 0.0
+        }
+      },
+      "slow_query_plans": {}
+    },
+    {
+      "name": "last_hour_overspeeding",
+      "filters": {
+        "since": "2026-11-03T22:24:28.106540+00:00",
+        "until": null,
+        "event_types": [
+          "overspeeding"
+        ],
+        "severities": [],
+        "camera_id": null,
+        "processed_by": null
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 3.143,
+          "p50_ms": 3.358,
+          "p95_ms": 6.9,
+          "max_ms": 8.368,
+          "mean_ms": 4.342
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 3.28,
+          "p50_ms": 4.343,
+          "p95_ms": 5.702,
+          "max_ms": 6.481,
+          "mean_ms": 4.355
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 3.233,
+          "p50_ms": 3.749,
+          "p95_ms": 5.93,
+          "max_ms": 6.142,
+          "mean_ms": 4.196
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 3.344,
+          "p50_ms": 3.644,
+          "p95_ms": 5.362,
+          "max_ms": 6.361,
+          "mean_ms": 4.188
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 3.308,
+          "p50_ms": 3.932,
+          "p95_ms": 6.545,
+          "max_ms": 6.601,
+          "mean_ms": 4.383
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 0.857,
+          "p50_ms": 1.257,
+          "p95_ms": 1.783,
+          "max_ms": 1.951,
+          "mean_ms": 1.317
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 32.022,
+        "p50_ms": 37.459,
+        "p95_ms": 41.985,
+        "max_ms": 42.541,
+        "mean_ms": 38.042
+      },
+      "cached_bundle": {
+        "cold_ms": 36.253,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.003,
+        "mean_ms": 0.0
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 7.909,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.001,
+          "mean_ms": 0.0
+        },
+        "by_type": {
+          "cold_ms": 4.768,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.001,
+          "mean_ms": 0.0
+        },
+        "by_severity": {
+          "cold_ms": 5.899,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "worker_contribution": {
+          "cold_ms": 5.463,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "buckets": {
+          "cold_ms": 5.784,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "recent": {
+          "cold_ms": 1.555,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 0.001,
+          "mean_ms": 0.0
+        }
+      },
+      "slow_query_plans": {}
+    },
+    {
+      "name": "critical_24h",
+      "filters": {
+        "since": "2026-11-02T23:24:28.106540+00:00",
+        "until": null,
+        "event_types": [],
+        "severities": [
+          "critical"
+        ],
+        "camera_id": null,
+        "processed_by": null
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 2.706,
+          "p50_ms": 3.837,
+          "p95_ms": 6.351,
+          "max_ms": 8.595,
+          "mean_ms": 4.111
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 2.796,
+          "p50_ms": 3.406,
+          "p95_ms": 5.411,
+          "max_ms": 6.101,
+          "mean_ms": 3.653
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 2.876,
+          "p50_ms": 3.064,
+          "p95_ms": 4.778,
+          "max_ms": 6.051,
+          "mean_ms": 3.525
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 2.791,
+          "p50_ms": 3.131,
+          "p95_ms": 6.16,
+          "max_ms": 6.279,
+          "mean_ms": 3.81
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 2.96,
+          "p50_ms": 3.284,
+          "p95_ms": 6.609,
+          "max_ms": 6.656,
+          "mean_ms": 4.268
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 3.584,
+          "p50_ms": 5.396,
+          "p95_ms": 9.594,
+          "max_ms": 13.126,
+          "mean_ms": 6.044
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 36.023,
+        "p50_ms": 39.259,
+        "p95_ms": 43.753,
+        "max_ms": 43.926,
+        "mean_ms": 40.173
+      },
+      "cached_bundle": {
+        "cold_ms": 43.029,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.002,
+        "mean_ms": 0.0
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 9.343,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "by_type": {
+          "cold_ms": 5.851,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "by_severity": {
+          "cold_ms": 5.528,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "worker_contribution": {
+          "cold_ms": 3.94,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "buckets": {
+          "cold_ms": 4.293,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.001,
+          "mean_ms": 0.0
+        },
+        "recent": {
+          "cold_ms": 4.236,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.001
+        }
+      },
+      "slow_query_plans": {}
+    },
+    {
+      "name": "camera_24h",
+      "filters": {
+        "since": "2026-11-02T23:24:28.106540+00:00",
+        "until": null,
+        "event_types": [],
+        "severities": [],
+        "camera_id": "PERF-0001",
+        "processed_by": null
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 1.984,
+          "p50_ms": 2.298,
+          "p95_ms": 4.897,
+          "max_ms": 6.985,
+          "mean_ms": 3.045
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 2.117,
+          "p50_ms": 2.273,
+          "p95_ms": 4.396,
+          "max_ms": 5.079,
+          "mean_ms": 2.713
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 2.111,
+          "p50_ms": 2.262,
+          "p95_ms": 3.772,
+          "max_ms": 3.837,
+          "mean_ms": 2.532
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 2.115,
+          "p50_ms": 2.363,
+          "p95_ms": 4.656,
+          "max_ms": 4.788,
+          "mean_ms": 2.997
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 2.199,
+          "p50_ms": 3.269,
+          "p95_ms": 4.864,
+          "max_ms": 5.244,
+          "mean_ms": 3.352
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 2.435,
+          "p50_ms": 3.032,
+          "p95_ms": 4.712,
+          "max_ms": 5.295,
+          "mean_ms": 3.192
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 26.384,
+        "p50_ms": 32.469,
+        "p95_ms": 36.608,
+        "max_ms": 37.574,
+        "mean_ms": 31.965
+      },
+      "cached_bundle": {
+        "cold_ms": 27.441,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.002,
+        "mean_ms": 0.0
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 5.545,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.001
+        },
+        "by_type": {
+          "cold_ms": 6.598,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "by_severity": {
+          "cold_ms": 4.203,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "worker_contribution": {
+          "cold_ms": 5.543,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.001,
+          "p50_ms": 0.002,
+          "p95_ms": 0.004,
+          "max_ms": 0.011,
+          "mean_ms": 0.003
+        },
+        "buckets": {
+          "cold_ms": 4.469,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "recent": {
+          "cold_ms": 3.519,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.001
+        }
+      },
+      "slow_query_plans": {}
+    },
+    {
+      "name": "worker_24h",
+      "filters": {
+        "since": "2026-11-02T23:24:28.106540+00:00",
+        "until": null,
+        "event_types": [],
+        "severities": [],
+        "camera_id": null,
+        "processed_by": "worker-1"
+      },
+      "query_count": 6,
+      "queries": {
+        "count": {
+          "count": 20,
+          "min_ms": 11.291,
+          "p50_ms": 14.984,
+          "p95_ms": 18.413,
+          "max_ms": 22.804,
+          "mean_ms": 15.181
+        },
+        "by_type": {
+          "count": 20,
+          "min_ms": 12.297,
+          "p50_ms": 14.501,
+          "p95_ms": 18.566,
+          "max_ms": 19.254,
+          "mean_ms": 15.102
+        },
+        "by_severity": {
+          "count": 20,
+          "min_ms": 12.2,
+          "p50_ms": 13.304,
+          "p95_ms": 17.603,
+          "max_ms": 18.282,
+          "mean_ms": 14.058
+        },
+        "worker_contribution": {
+          "count": 20,
+          "min_ms": 12.145,
+          "p50_ms": 15.116,
+          "p95_ms": 19.859,
+          "max_ms": 20.133,
+          "mean_ms": 15.437
+        },
+        "buckets": {
+          "count": 20,
+          "min_ms": 12.729,
+          "p50_ms": 15.45,
+          "p95_ms": 18.228,
+          "max_ms": 18.514,
+          "mean_ms": 15.342
+        },
+        "recent": {
+          "count": 20,
+          "min_ms": 1.037,
+          "p50_ms": 1.534,
+          "p95_ms": 2.852,
+          "max_ms": 3.3,
+          "mean_ms": 1.691
+        }
+      },
+      "bundle": {
+        "count": 20,
+        "min_ms": 91.801,
+        "p50_ms": 95.145,
+        "p95_ms": 99.578,
+        "max_ms": 101.688,
+        "mean_ms": 95.931
+      },
+      "cached_bundle": {
+        "cold_ms": 93.525,
+        "hits": 20,
+        "misses": 1,
+        "count": 20,
+        "min_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.001,
+        "max_ms": 0.002,
+        "mean_ms": 0.0
+      },
+      "cached_queries": {
+        "count": {
+          "cold_ms": 25.867,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.001,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "by_type": {
+          "cold_ms": 19.5,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.0
+        },
+        "by_severity": {
+          "cold_ms": 15.506,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.002,
+          "mean_ms": 0.0
+        },
+        "worker_contribution": {
+          "cold_ms": 13.639,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.003,
+          "mean_ms": 0.001
+        },
+        "buckets": {
+          "cold_ms": 15.478,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.001
+        },
+        "recent": {
+          "cold_ms": 2.775,
+          "hits": 120,
+          "misses": 6,
+          "count": 20,
+          "min_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.001,
+          "max_ms": 0.004,
+          "mean_ms": 0.0
+        }
+      },
+      "slow_query_plans": {}
+    }
+  ],
+  "verdict": {
+    "max_query_p95_ms": 29.279,
+    "max_bundle_p95_ms": 134.538,
+    "threshold_ms": 1000.0,
+    "meets_threshold": true
+  },
+  "active_ingestion": {
+    "before_rows": 300000,
+    "after_rows": 300315,
+    "rows_added": 315,
+    "probe_exit_code": 0,
+    "summary": {
+      "records": 949,
+      "attempts": 315,
+      "acknowledged": 315,
+      "failed_attempts": 0,
+      "inserted": 315,
+      "duplicates": 0,
+      "error_categories": {},
+      "events_with_retries": 0,
+      "max_attempts_for_one_event": 1,
+      "retried_event_ids": {},
+      "first_success_after_action_seconds": null,
+      "first_success_after_action_requested_seconds": null,
+      "first_success_after_action_completed_seconds": null,
+      "last_error_at": null,
+      "last_error_monotonic_seconds": null,
+      "first_success_after_last_error_seconds": null,
+      "last_success_before_last_error_monotonic_seconds": null,
+      "success_gap_across_last_error_seconds": null,
+      "last_success_to_next_success_gaps_seconds": [
+        0.052824,
+        0.053088,
+        0.052901,
+        0.052665,
+        0.052546,
+        0.05335,
+        0.05281,
+        0.053357,
+        0.052789,
+        0.053032,
+        0.053109,
+        0.054323,
+        0.052444,
+        0.052528,
+        0.053464,
+        0.054132,
+        0.053684,
+        0.053427,
+        0.052941,
+        0.053237,
+        0.052978,
+        0.053512,
+        0.05241,
+        0.053163,
+        0.052749,
+        0.052563,
+        0.053545,
+        0.052764,
+        0.052216,
+        0.053275,
+        0.053434,
+        0.052751,
+        0.05378,
+        0.053358,
+        0.052041,
+        0.052853,
+        0.053826,
+        0.053304,
+        0.052514,
+        0.052488,
+        0.0531,
+        0.05348,
+        0.053031,
+        0.052781,
+        0.053556,
+        0.053226,
+        0.052697,
+        0.052929,
+        0.052671,
+        0.052555,
+        0.053203,
+        0.053278,
+        0.052604,
+        0.053624,
+        0.052526,
+        0.052783,
+        0.052597,
+        0.053299,
+        0.052551,
+        0.053192,
+        0.053117,
+        0.052545,
+        0.052466,
+        0.05278,
+        0.052824,
+        0.052254,
+        0.053767,
+        0.052499,
+        0.052861,
+        0.053153,
+        0.053561,
+        0.052401,
+        0.053339,
+        0.052647,
+        0.052733,
+        0.052917,
+        0.052859,
+        0.052904,
+        0.053257,
+        0.053308,
+        0.053532,
+        0.052794,
+        0.05288,
+        0.052272,
+        0.053786,
+        0.053139,
+        0.052626,
+        0.054039,
+        0.052577,
+        0.05243,
+        0.052016,
+        0.052702,
+        0.052541,
+        0.052193,
+        0.053258,
+        0.052674,
+        0.05287,
+        0.053538,
+        0.053306,
+        0.05286,
+        0.053672,
+        0.05334,
+        0.053062,
+        0.052402,
+        0.052943,
+        0.05313,
+        0.053883,
+        0.052676,
+        0.052566,
+        0.052531,
+        0.053085,
+        0.053277,
+        0.053501,
+        0.052953,
+        0.052583,
+        0.053059,
+        0.053305,
+        0.053022,
+        0.053732,
+        0.053782,
+        0.05288,
+        0.053942,
+        0.05271,
+        0.052747,
+        0.053047,
+        0.052723,
+        0.052892,
+        0.052982,
+        0.053309,
+        0.052341,
+        0.052826,
+        0.052864,
+        0.053248,
+        0.053804,
+        0.053587,
+        0.052941,
+        0.052921,
+        0.052764,
+        0.052711,
+        0.052993,
+        0.054,
+        0.052654,
+        0.052998,
+        0.053774,
+        0.052865,
+        0.052465,
+        0.052525,
+        0.054577,
+        0.053055,
+        0.05419,
+        0.052521,
+        0.052869,
+        0.052476,
+        0.055096,
+        0.052963,
+        0.05253,
+        0.053232,
+        0.052342,
+        0.053226,
+        0.052593,
+        0.052504,
+        0.052664,
+        0.053041,
+        0.053419,
+        0.052277,
+        0.054367,
+        0.052778,
+        0.053429,
+        0.052829,
+        0.052359,
+        0.054069,
+        0.053167,
+        0.052928,
+        0.053736,
+        0.053285,
+        0.052805,
+        0.052772,
+        0.053648,
+        0.053266,
+        0.052261,
+        0.053642,
+        0.053778,
+        0.05317,
+        0.052779,
+        0.05335,
+        0.05269,
+        0.052822,
+        0.052852,
+        0.053087,
+        0.053249,
+        0.052655,
+        0.05239,
+        0.053508,
+        0.052982,
+        0.052642,
+        0.054338,
+        0.053111,
+        0.053142,
+        0.053785,
+        0.052722,
+        0.052141,
+        0.052931,
+        0.055162,
+        0.052388,
+        0.052504,
+        0.052352,
+        0.052731,
+        0.052749,
+        0.05196,
+        0.052172,
+        0.053993,
+        0.052828,
+        0.052209,
+        0.052947,
+        0.052824,
+        0.054617,
+        0.053238,
+        0.052174,
+        0.051992,
+        0.052439,
+        0.052352,
+        0.051963,
+        0.051902,
+        0.054232,
+        0.052812,
+        0.052726,
+        0.053639,
+        0.052793,
+        0.051751,
+        0.05239,
+        0.052912,
+        0.052677,
+        0.05289,
+        0.052702,
+        0.052958,
+        0.053287,
+        0.052998,
+        0.052689,
+        0.053382,
+        0.052563,
+        0.052326,
+        0.052247,
+        0.052834,
+        0.052571,
+        0.052751,
+        0.053323,
+        0.052727,
+        0.052713,
+        0.052604,
+        0.05267,
+        0.059301,
+        0.053252,
+        0.052974,
+        0.05298,
+        0.052619,
+        0.052739,
+        0.052826,
+        0.053123,
+        0.05307,
+        0.052634,
+        0.052778,
+        0.052962,
+        0.05296,
+        0.053062,
+        0.052913,
+        0.053357,
+        0.053321,
+        0.052931,
+        0.052578,
+        0.053753,
+        0.052813,
+        0.052505,
+        0.052638,
+        0.0531,
+        0.052878,
+        0.052218,
+        0.053094,
+        0.052948,
+        0.053213,
+        0.053077,
+        0.052772,
+        0.052823,
+        0.053761,
+        0.053082,
+        0.053337,
+        0.052364,
+        0.052577,
+        0.053393,
+        0.052484,
+        0.052206,
+        0.053015,
+        0.052569,
+        0.052503,
+        0.053068,
+        0.052257,
+        0.052345,
+        0.05291,
+        0.056472,
+        0.053085,
+        0.05287,
+        0.053912,
+        0.053003,
+        0.053153,
+        0.053103,
+        0.053273,
+        0.053103,
+        0.053059,
+        0.052371,
+        0.053196,
+        0.053162,
+        0.053111,
+        0.052111,
+        0.053518,
+        0.053346
+      ],
+      "last_success_to_next_success_gap_basis": "probe_monotonic",
+      "max_last_success_to_next_success_gap_seconds": 0.059301,
+      "action_requested_at": null,
+      "action_completed_at": null,
+      "action_exit_code": null,
+      "visibility_configured": false,
+      "visibility_observed": 0,
+      "visibility_delays_seconds": [],
+      "visibility_unavailable": 315,
+      "visibility_unavailable_reasons": [
+        "READ_DATABASE_URL is not configured; replica visibility is unavailable, not zero lag"
+      ],
+      "pending_event_id": null,
+      "probe_wall_duration_seconds": 16.698499,
+      "probe_summary": {
+        "ts": "2026-11-03T23:25:01.187248+00:00",
+        "run_id": "perf-20261103T232424Z-ingest",
+        "kind": "probe_stopped",
+        "camera_prefix": "probe-perf-20261103T232424Z",
+        "started_monotonic": 11030.992215198,
+        "wall_duration_seconds": 16.698499,
+        "attempts": 315,
+        "acknowledged": 315,
+        "inserted": 315,
+        "duplicates": 0,
+        "failed_attempts": 0,
+        "error_categories": {},
+        "pending_event_id": null,
+        "reader_configured": false
+      },
+      "warnings": [],
+      "probe_output": "runs/perf-20261103T232424Z/benchmark-ingestion.jsonl",
+      "acknowledged_per_second": 18.864
+    },
+    "scenarios": {
+      "all_time": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 11.023,
+            "p50_ms": 13.58,
+            "p95_ms": 17.66,
+            "max_ms": 18.463,
+            "mean_ms": 13.658
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 19.598,
+            "p50_ms": 24.623,
+            "p95_ms": 27.791,
+            "max_ms": 27.904,
+            "mean_ms": 24.366
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 19.88,
+            "p50_ms": 24.004,
+            "p95_ms": 26.701,
+            "max_ms": 26.929,
+            "mean_ms": 23.687
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 21.762,
+            "p50_ms": 25.667,
+            "p95_ms": 28.061,
+            "max_ms": 29.51,
+            "mean_ms": 25.271
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 22.279,
+            "p50_ms": 25.2,
+            "p95_ms": 30.604,
+            "max_ms": 30.616,
+            "mean_ms": 26.147
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 1.063,
+            "p50_ms": 1.558,
+            "p95_ms": 2.538,
+            "max_ms": 3.186,
+            "mean_ms": 1.681
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 124.928,
+          "p50_ms": 130.963,
+          "p95_ms": 134.707,
+          "max_ms": 134.935,
+          "mean_ms": 130.771
+        }
+      },
+      "last_24h": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 9.051,
+            "p50_ms": 9.964,
+            "p95_ms": 14.261,
+            "max_ms": 20.108,
+            "mean_ms": 11.042
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 12.091,
+            "p50_ms": 15.822,
+            "p95_ms": 18.707,
+            "max_ms": 19.856,
+            "mean_ms": 15.427
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 12.462,
+            "p50_ms": 13.818,
+            "p95_ms": 18.256,
+            "max_ms": 19.143,
+            "mean_ms": 14.7
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 13.816,
+            "p50_ms": 16.852,
+            "p95_ms": 20.88,
+            "max_ms": 21.286,
+            "mean_ms": 17.152
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 12.445,
+            "p50_ms": 15.351,
+            "p95_ms": 19.638,
+            "max_ms": 20.443,
+            "mean_ms": 15.707
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 0.79,
+            "p50_ms": 1.154,
+            "p95_ms": 2.049,
+            "max_ms": 2.821,
+            "mean_ms": 1.308
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 87.435,
+          "p50_ms": 90.907,
+          "p95_ms": 96.227,
+          "max_ms": 97.678,
+          "mean_ms": 91.92
+        }
+      },
+      "last_hour_overspeeding": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 3.172,
+            "p50_ms": 3.398,
+            "p95_ms": 6.151,
+            "max_ms": 7.483,
+            "mean_ms": 3.922
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 3.315,
+            "p50_ms": 3.458,
+            "p95_ms": 6.561,
+            "max_ms": 6.682,
+            "mean_ms": 4.256
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 3.293,
+            "p50_ms": 3.535,
+            "p95_ms": 5.946,
+            "max_ms": 6.025,
+            "mean_ms": 4.203
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 3.34,
+            "p50_ms": 3.54,
+            "p95_ms": 5.615,
+            "max_ms": 6.574,
+            "mean_ms": 4.252
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 3.36,
+            "p50_ms": 4.188,
+            "p95_ms": 6.387,
+            "max_ms": 6.573,
+            "mean_ms": 4.539
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 0.733,
+            "p50_ms": 1.205,
+            "p95_ms": 1.584,
+            "max_ms": 3.399,
+            "mean_ms": 1.229
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 30.548,
+          "p50_ms": 36.404,
+          "p95_ms": 40.941,
+          "max_ms": 41.47,
+          "mean_ms": 37.155
+        }
+      },
+      "critical_24h": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 2.549,
+            "p50_ms": 3.195,
+            "p95_ms": 5.962,
+            "max_ms": 7.922,
+            "mean_ms": 3.618
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 2.694,
+            "p50_ms": 3.224,
+            "p95_ms": 4.478,
+            "max_ms": 6.158,
+            "mean_ms": 3.429
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 2.955,
+            "p50_ms": 3.212,
+            "p95_ms": 6.254,
+            "max_ms": 6.882,
+            "mean_ms": 3.943
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 2.842,
+            "p50_ms": 3.972,
+            "p95_ms": 6.624,
+            "max_ms": 6.938,
+            "mean_ms": 4.41
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 2.971,
+            "p50_ms": 4.607,
+            "p95_ms": 6.29,
+            "max_ms": 7.577,
+            "mean_ms": 4.623
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 3.577,
+            "p50_ms": 5.539,
+            "p95_ms": 9.881,
+            "max_ms": 11.817,
+            "mean_ms": 6.31
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 36.467,
+          "p50_ms": 40.465,
+          "p95_ms": 44.303,
+          "max_ms": 44.338,
+          "mean_ms": 40.624
+        }
+      },
+      "camera_24h": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 2.033,
+            "p50_ms": 2.279,
+            "p95_ms": 4.831,
+            "max_ms": 4.992,
+            "mean_ms": 2.822
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 2.073,
+            "p50_ms": 2.352,
+            "p95_ms": 4.226,
+            "max_ms": 5.234,
+            "mean_ms": 2.805
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 2.129,
+            "p50_ms": 2.321,
+            "p95_ms": 4.676,
+            "max_ms": 4.797,
+            "mean_ms": 2.815
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 2.135,
+            "p50_ms": 2.301,
+            "p95_ms": 4.543,
+            "max_ms": 5.002,
+            "mean_ms": 2.865
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 2.117,
+            "p50_ms": 2.507,
+            "p95_ms": 5.1,
+            "max_ms": 5.225,
+            "mean_ms": 3.074
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 2.499,
+            "p50_ms": 2.873,
+            "p95_ms": 5.207,
+            "max_ms": 5.611,
+            "mean_ms": 3.328
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 26.362,
+          "p50_ms": 31.384,
+          "p95_ms": 36.138,
+          "max_ms": 36.433,
+          "mean_ms": 31.414
+        }
+      },
+      "worker_24h": {
+        "queries": {
+          "count": {
+            "count": 20,
+            "min_ms": 11.416,
+            "p50_ms": 14.781,
+            "p95_ms": 18.223,
+            "max_ms": 23.832,
+            "mean_ms": 14.775
+          },
+          "by_type": {
+            "count": 20,
+            "min_ms": 12.856,
+            "p50_ms": 14.358,
+            "p95_ms": 17.926,
+            "max_ms": 19.466,
+            "mean_ms": 15.152
+          },
+          "by_severity": {
+            "count": 20,
+            "min_ms": 12.908,
+            "p50_ms": 15.808,
+            "p95_ms": 20.218,
+            "max_ms": 20.402,
+            "mean_ms": 15.956
+          },
+          "worker_contribution": {
+            "count": 20,
+            "min_ms": 12.677,
+            "p50_ms": 13.61,
+            "p95_ms": 16.245,
+            "max_ms": 16.32,
+            "mean_ms": 14.134
+          },
+          "buckets": {
+            "count": 20,
+            "min_ms": 12.783,
+            "p50_ms": 16.382,
+            "p95_ms": 20.586,
+            "max_ms": 21.044,
+            "mean_ms": 16.306
+          },
+          "recent": {
+            "count": 20,
+            "min_ms": 1.059,
+            "p50_ms": 1.489,
+            "p95_ms": 2.023,
+            "max_ms": 2.819,
+            "mean_ms": 1.577
+          }
+        },
+        "bundle": {
+          "count": 20,
+          "min_ms": 91.027,
+          "p50_ms": 93.7,
+          "p95_ms": 101.821,
+          "max_ms": 102.565,
+          "mean_ms": 95.12
+        }
+      }
+    }
+  }
+}

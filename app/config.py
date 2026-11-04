@@ -5,7 +5,8 @@ environment variables rather than by editing code — and so the settings that
 produced a result can be recorded alongside it.
 
 Environment variables are used throughout because Docker, the shell and EC2
-all speak them natively. Copy .env.example to .env for local defaults.
+all speak them natively. .env.example lists the defaults, but this module does
+not load .env itself: export the variables or source the file in your shell.
 """
 
 import os
@@ -65,6 +66,12 @@ PROCESSING_COST_SECONDS = _float("PROCESSING_COST_SECONDS", 0.005)
 # Unique per worker process. Stamped onto every event as processed_by, which
 # is how stored rows show that another worker took over a partition.
 WORKER_ID = os.getenv("WORKER_ID", "worker-1")
+
+# --- Storage -------------------------------------------------------------
+
+# Blank means InMemorySink. A configured but broken database must fail
+# startup rather than fall back to memory.
+DATABASE_URL = os.getenv("DATABASE_URL", "")
 
 # --- Metrics -------------------------------------------------------------
 

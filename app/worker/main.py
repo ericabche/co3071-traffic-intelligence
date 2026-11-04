@@ -36,7 +36,7 @@ import config
 from events.schema import TrafficEvent
 from metrics.emit import MetricsEmitter
 from worker.processing import ValidationError, is_critical, process
-from worker.sink import InMemorySink
+from worker.sink import build_sink
 
 # Cleared by a signal. The loop then finishes the event it is holding and
 # exits through the finally block; returning straight from the handler would
@@ -154,7 +154,7 @@ def main() -> int:
         path=config.METRICS_PATH,
         interval_seconds=config.METRICS_INTERVAL_SECONDS,
     )
-    sink = InMemorySink()
+    sink = build_sink()
 
     # When this worker last processed something, per partition. The timestamps
     # are wall-clock rather than perf_counter, which is only meaningful inside
