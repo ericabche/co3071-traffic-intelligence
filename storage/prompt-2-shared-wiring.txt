@@ -1,0 +1,24 @@
+Usage prerequisite: use this prompt only after coordinating the shared edits
+with Person 2 and notifying Person 1 about the Compose changes.
+
+Continue Person 3's implementation using storage/agenticplan.md.
+
+The shared-file changes described below have now been coordinated. Complete
+P3-01 and finish P3-02/P3-03 integration:
+
+- Add the local PostgreSQL Compose service without changing Kafka behavior.
+- Add DATABASE_URL to app/config.py and app/.env.example.
+- Add the tested psycopg dependency to app/requirements.txt.
+- Replace the worker's InMemorySink import/construction with build_sink().
+- Add the missing event_type validation and its regression test as agreed
+  with Person 2.
+
+Keep edits narrowly scoped. Do not move Kafka commit points or add sustained
+outage retries; G3 remains a separate decision.
+
+Bootstrap an explicitly disposable test database and run real PostgreSQL
+integration tests, factory tests, and a worker smoke check. Verify that an
+invalid configured DSN fails instead of falling back to memory.
+
+Update the plan's checkboxes/execution log and report exact results.
+Do not perform AWS operations or commit changes.

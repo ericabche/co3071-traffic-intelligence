@@ -1,0 +1,41 @@
+You are implementing Person 3's work in this repository.
+
+Read:
+- storage/agenticplan.md
+- storage/README.md
+- README.md
+- the relevant application source files
+
+The agentic plan is the implementation specification. Do not replace it with
+another plan: start implementing code.
+
+First inspect git status and preserve all existing user/teammate changes.
+
+Start with Person 3-owned portions of P3-02 and P3-03:
+- storage/schema.sql
+- PostgresSink and build_sink() in app/worker/sink.py
+- storage/schema, sink, and factory tests under app/tests/
+- app/requirements-dev.txt where needed
+
+Follow the plan's contracts precisely, particularly:
+- both unique keys;
+- targetless ON CONFLICT DO NOTHING;
+- per-event transactions;
+- counters updated only after successful commit;
+- one reconnect and retry on OperationalError;
+- safe repeated close();
+- no silent fallback to memory when a configured database fails.
+
+Do not edit shared wiring/configuration files yet. List the exact shared
+changes requiring coordination, but continue independent owned work rather
+than stopping at that gate.
+
+Do not change the event contract, Kafka commit ordering, or worker retry
+policy. Do not perform AWS operations or commit changes.
+
+Run available tests. If PostgreSQL is unavailable, run unit tests and clearly
+identify integration tests that remain unverified; skipped tests are not
+passing integration evidence.
+
+Update completed checkboxes and the execution log in storage/agenticplan.md.
+Finish with changed files, checks/results, blockers, and the next task.

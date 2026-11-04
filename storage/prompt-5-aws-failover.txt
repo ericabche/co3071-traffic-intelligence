@@ -1,0 +1,16 @@
+Continue with the AWS-dependent portion of P3-06.
+
+First review Person 1's handoff against G2 in storage/agenticplan.md.
+Confirm PostgreSQL version, topology, writer/reader endpoints, TLS, access,
+permissions, and the authorized failover procedure.
+
+Do not trigger failover, promotion, deployment, or other AWS mutations yet.
+Present the exact experiment procedure, prerequisites, expected effects,
+and measurement limitations, then request explicit authorization.
+
+After authorization, execute only the approved procedure. Distinguish
+storage availability, replica visibility delay, and worker recovery.
+Record worker restarts and reconcile expected event IDs afterward.
+
+Never report a local PostgreSQL restart as an AWS failover result.
+Keep credentials out of logs, reports, and committed files.

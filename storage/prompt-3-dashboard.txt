@@ -1,0 +1,19 @@
+Implement P3-04 from storage/agenticplan.md.
+
+Build the local Streamlit dashboard and its data/metrics/replica modules,
+tests, pinned requirements, and setup documentation.
+
+Use existing JSONL metrics accurately: sample totals reset each interval,
+historical processed_by values do not establish worker health, and stale
+metrics do not prove a crash.
+
+Implement real timed refresh, bounded parameterized queries, read-only
+database access, and independent failure handling for each data source.
+
+Without READ_DATABASE_URL, show replica monitoring as not configured—not
+healthy with zero lag. Do not silently fall back from reader to writer.
+
+Test normal, missing-data, malformed-JSONL, stale-worker, database-down,
+and replica-unavailable states. No AWS access is required for this phase.
+
+Update the plan and report changed files, tests, and remaining limitations.
