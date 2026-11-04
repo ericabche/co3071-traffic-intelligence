@@ -11,7 +11,7 @@ from __future__ import annotations
 import time
 from datetime import datetime, timezone
 
-from events.schema import SEVERITIES, TrafficEvent
+from events.schema import EVENT_TYPES, SEVERITIES, TrafficEvent
 
 # Events at or above this rank must not be lost; they are what the durability
 # experiment is about. Derived from the position of "high" so that inserting a
@@ -38,6 +38,11 @@ def validate(event: TrafficEvent) -> None:
     # event against its neighbours.
     if not event.camera_id:
         raise ValidationError("missing camera_id")
+
+    # The events table has a matching CHECK constraint. Rejecting an unknown
+    # type here keeps a bad event from stalling its partition on a write error.
+    if event.event_type not in EVENT_TYPES:
+        raise ValidationError(f"unknown event_type {event.event_type!r}")
 
     # An unknown severity would break is_critical below, which looks the value
     # up by position.

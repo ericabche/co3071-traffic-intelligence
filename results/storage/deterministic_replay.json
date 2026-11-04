@@ -1,0 +1,14 @@
+{
+  "note": "Deterministic replay of the same event through two PostgresSink instances, as after a crash between the database commit and the Kafka offset commit. This demonstrates idempotent row effects; the random kill trials did not hit that narrow window.",
+  "event_id": "7109f9ba-7d3b-41ec-97e2-01e1047559dd",
+  "camera_id": "replay-evidence-7e8cf9f9-206c-42dd-90c0-c553c3d9b82c",
+  "first_write_returned": true,
+  "replay_write_returned": false,
+  "first_written_counter": 1,
+  "first_duplicates_counter": 0,
+  "second_written_counter": 0,
+  "second_duplicates_counter": 1,
+  "stored_rows_for_event_id": 1,
+  "stored_processed_by": "worker-replay",
+  "test_reference": "storage/tests/test_storage_replay_integration.py"
+}
