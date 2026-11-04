@@ -1,0 +1,23 @@
+Implement P3-05 and the locally achievable portions of P3-07 from
+storage/agenticplan.md. Also implement and locally rehearse the P3-06 probe,
+without performing AWS operations.
+
+Create the expected-event capture, storage reconciliation, and probe tooling,
+with automated tests for their core logic.
+
+Use isolated run topics/groups/databases. Producer restarts reset camera
+sequences, so a new Kafka group alone does not isolate a run.
+
+Verify completeness against expected Kafka event IDs—not merely
+count(*) == count(distinct event_id). Distinguish duplicate attempts from
+duplicate rows.
+
+Run feasible local crash/restart trials and dashboard query benchmarks.
+Do not invent results or claim worker survival if the one-retry policy fails.
+Leave sustained-worker recovery blocked unless G3 is explicitly approved.
+
+Write reproducible experiment instructions and the storage report section.
+Save only genuine, sanitized final results under results/storage/.
+Clearly mark AWS-dependent conclusions as pending.
+
+Update the plan and summarize evidence, failures, and blockers.
