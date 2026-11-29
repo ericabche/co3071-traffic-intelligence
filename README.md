@@ -6,14 +6,15 @@ Runs entirely on a local Kafka in Docker; no AWS needed to develop against it.
 ## Run it
 
 ```bash
+docker compose up -d kafka           # from the repo root; KRaft, arm64-native
+
+cd app
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-docker compose up -d                 # Kafka in KRaft mode, arm64-native
 ./scripts/create_topic.sh traffic-events 4
 ```
 
-Three terminals:
+Three terminals, all in `app/`:
 
 ```bash
 WORKER_ID=worker-1 python -m worker.main     # terminal 1
@@ -23,20 +24,20 @@ python -m producer.main                      # terminal 3
 
 A fourth terminal running `./scripts/watch_group.sh` shows partition ownership
 live. Kill a worker with Ctrl-C and watch its partitions move — that is the
-rebalance, and `rebalance_gap_seconds` in the metrics is how long it took.
+rebalance, and `rebalance_execution_seconds` in the metrics is how long it took.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `config.py` | Everything the experiments vary, read from env |
-| `events/schema.py` | The event contract — agree this with Person 3 first |
-| `events/generator.py` | Synthetic detections, configurable rate |
-| `producer/main.py` | Publishes keyed by `camera_id` |
-| `worker/main.py` | Consumer loop; the commit strategy lives here |
-| `worker/processing.py` | Validate, enrich, stamp — with a configurable cost |
-| `worker/sink.py` | Seam to Person 3's storage; `InMemorySink` until RDS lands |
-| `metrics/emit.py` | JSON-lines metrics Person 3 reads into pandas |
+| `app/config.py` | Everything the experiments vary, read from env |
+| `app/events/schema.py` | The event contract — agree this with Person 3 first |
+| `app/events/generator.py` | Synthetic detections, configurable rate |
+| `app/producer/main.py` | Publishes keyed by `camera_id` |
+| `app/worker/main.py` | Consumer loop; the commit strategy lives here |
+| `app/worker/processing.py` | Validate, enrich, stamp — with a configurable cost |
+| `app/worker/sink.py` | `InMemorySink`, or `PostgresSink` when `DATABASE_URL` is set |
+| `app/metrics/emit.py` | JSON-lines metrics Person 3 reads into pandas |
 
 ## The three commit strategies
 
@@ -66,10 +67,35 @@ topics.
 worker is effectively instant and the scaling curve goes flat regardless of
 worker count.
 
-## Not yet done
+## Scaling experiment (1 → 6 workers)
 
-- `PostgresSink` is Person 3's to implement (`worker/sink.py` says what the
-  table needs).
-- No tests. Add one that round-trips an event through `to_json`/`from_json`
-  before the schema is shared with Person 3.
-- Nothing is deployed; Person 1's Terraform supplies `BOOTSTRAP_SERVERS` later.
+Fill a backlog first, so the producer cannot be the bottleneck, then drain it
+with 1, 2, … 6 workers, each step a fresh consumer group from offset 0:
+
+```bash
+cd app && mkdir -p runs
+# Let it run ~60 s (≈60 000 events), then Ctrl-C. Check in the file that
+# produced_per_second actually reached the target.
+EVENTS_PER_SECOND=1000 METRICS_PATH=runs/backlog-producer.jsonl python -m producer.main
+
+python scripts/scaling_experiment.py --workers 1 2 3 4 5 6
+```
+
+Results land in `app/runs/scaling-<ts>/results.csv`. With 4 partitions the curve
+rises to 4 workers and is flat after — a fifth worker gets no partition. With
+the default `PROCESSING_COST_SECONDS=0.005` one worker manages roughly
+200 events/s, so each 40-second step uses at most ~32 000 events; make the
+backlog bigger if you raise `--seconds`. On one laptop, more than ~4 worker
+processes may measure the laptop instead; run on EC2 Kafka (`infra/`) from
+several machines if the curve looks wrong.
+
+## Status
+
+- Storage, reconciliation, crash trials and dashboard: done locally — see
+  `docs/storage-replication.md`.
+- RDS failover: waiting on the instance in `infra/README.md` (Tier 1). If it
+  does not exist by 2 Dec, use the three-broker fallback documented there.
+- Known limitation: a worker exits if PostgreSQL stays down past one
+  reconnect (G3 in `docs/storage-replication.md`). Under at-least-once a
+  restarted worker resumes from the last committed offset, so nothing is
+  lost; it goes in the report as a limitation, not a fix.
