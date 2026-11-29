@@ -1,0 +1,27 @@
+# Tier 2: one Kafka broker on EC2, same image and settings as the local one.
+#
+#   PUBLIC_HOST=<instance public DNS or IP> docker compose up -d
+#
+# Workers and producer then set BOOTSTRAP_SERVERS=<PUBLIC_HOST>:9092.
+
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: traffic-kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      # Must be the address clients reach, not localhost. A wrong value here
+      # accepts connections but never delivers messages.
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://${PUBLIC_HOST:?set PUBLIC_HOST}:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_GROUP_MIN_SESSION_TIMEOUT_MS: 6000
+      CLUSTER_ID: traffic-ds-cluster-001
