@@ -63,12 +63,19 @@ def load(paths: list[str]) -> list[dict]:
     return records
 
 
-def main(paths: list[str]) -> int:
-    records = load(paths)
-    if not records:
-        print("No records found.", file=sys.stderr)
-        return 1
+def analyze(records: list[dict]) -> dict:
+    """Turn merged metric records into the takeover rows and who crashed.
 
+    Separated from main so the analysis can be tested without going through
+    the printed table: this function produces the report's headline number,
+    so it is the part that has to be verifiable.
+
+    Returns a dict with:
+        workers   every worker id seen
+        crashed   those with no worker_stopped record
+        rows      one entry per partition handover, each carrying last_old,
+                  first_new, assigned_at and whether it was a crash
+    """
     # partition -> [(epoch, worker)], one entry per reported progress value.
     timeline: dict[int, list[tuple[float, str]]] = defaultdict(list)
     # (partition, worker) -> [(epoch, rebalance_execution_seconds)] for each
@@ -147,6 +154,18 @@ def main(paths: list[str]) -> int:
                     }
                 )
             prev_ts, prev_worker = ts, worker
+
+    return {"workers": workers, "crashed": crashed, "rows": rows}
+
+
+def main(paths: list[str]) -> int:
+    records = load(paths)
+    if not records:
+        print("No records found.", file=sys.stderr)
+        return 1
+
+    result = analyze(records)
+    workers, crashed, rows = result["workers"], result["crashed"], result["rows"]
 
     if not rows:
         print("No partition changed hands. Did a worker actually die?")
